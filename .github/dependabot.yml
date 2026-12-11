@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The Umbraco references are the lowest version the package supports, and the test site follows them,
+  # so they are raised by hand.
+  - package-ecosystem: nuget
+    directory: /src
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "Umbraco.*"
+      - dependency-name: "uSync"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

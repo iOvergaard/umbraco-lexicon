@@ -30,3 +30,32 @@ jobs:
 
       - name: Test
         run: dotnet test src/Lexicon.sln -c Release --no-build --verbosity normal
+
+  # The package is built against the lowest Umbraco it supports. This also tests it against the newest
+  # release of each major, so an API that a later Umbraco changes or removes shows up here first.
+  latest-umbraco:
+    name: latest-umbraco (${{ matrix.umbraco }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - umbraco: "17.*"
+            dotnet: 10.x
+          - umbraco: "18.*"
+            dotnet: 10.x
+          - umbraco: "19.*"
+            dotnet: 11.x
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - name: Test against the newest Umbraco ${{ matrix.umbraco }}
+        run: dotnet test Lexicon.UnitTest -c Release -p:UmbracoVersion="${{ matrix.umbraco }}"
+        working-directory: src
