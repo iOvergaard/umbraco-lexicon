@@ -4,9 +4,9 @@ This document explains how Lexicon works and documents the various implementatio
 
 ## How Lexicon Works
 
-Lexicon uses Umbraco's `IPackageManifestReader` interface to register localization extensions at startup:
+Lexicon uses Umbraco's `IPackageManifestReader` interface to register localization extensions:
 
-1. **Startup**: Umbraco calls `ReadPackageManifestsAsync()` on all registered `IPackageManifestReader` implementations
+1. **Manifest read**: Umbraco calls `ReadPackageManifestsAsync()` on all registered `IPackageManifestReader` implementations, and caches the result (10 seconds, or 30 days when the runtime mode is Production). Until Umbraco runs, Lexicon returns no localizations: the installer and upgrader read the manifests before there is a database to query.
 2. **Dictionary Fetch**: Lexicon fetches all dictionary items using `IDictionaryItemService.GetDescendantsAsync(null)`
 3. **Transform**: Dictionary items are converted to Umbraco's nested localization format
 4. **Register**: Localizations are returned as package manifest extensions
@@ -156,13 +156,13 @@ public static class TranslationPatch
 **Trade-offs**:
 1. **Different syntax** - Requires `{#Area_Key}` instead of `#Key`
 2. **Two-level structure** - Keys must have area and key parts
-3. **Restart required** - Changes need application restart
+3. **Cached** - Changes show after a backoffice reload, once Umbraco's manifest cache has expired (a restart when the runtime mode is Production)
 
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    Umbraco Startup                       │
+│             Umbraco reads package manifests              │
 └─────────────────────────────────────────────────────────┘
                            │
                            ▼

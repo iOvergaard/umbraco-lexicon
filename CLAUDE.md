@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Lexicon** is an Umbraco community package that restores dictionary-based backoffice localization for Umbraco 17+. It converts dictionary items into Umbraco's localization extension format at startup.
+**Lexicon** is an Umbraco community package that restores dictionary-based backoffice localization for Umbraco 17+. It converts dictionary items into Umbraco's localization extension format whenever Umbraco reads the package manifests.
 
 ## How It Works
 
@@ -27,7 +27,8 @@ Keys must contain `_` or `.` as separator. The first separator splits area from 
 
 - Dictionary keys must contain `_` or `.`
 - Content languages must exist for each UI language to support
-- Changes require application restart (localizations loaded at startup)
+- Changes show after a backoffice reload, once Umbraco's manifest cache expires (10 seconds, or 30 days in Production runtime mode; same in 17, 18 and 19)
+- The reader returns no localizations until `RuntimeLevel.Run`: the installer and upgrader read the manifests before a database exists, and a dictionary query there failed the install
 
 ## Project Structure
 

@@ -129,7 +129,7 @@ In Umbraco 13, if a dictionary key wasn't found, it would fall back to language 
 
 ### Dynamic Updates
 
-In Umbraco 13, changing a dictionary value immediately reflected in the backoffice. With Lexicon, changes require an application restart because localizations are registered at startup.
+In Umbraco 13, changing a dictionary value immediately reflected in the backoffice. With Lexicon, a change shows after a backoffice reload, once Umbraco's manifest cache has expired: 10 seconds by default, or after a restart when the runtime mode is Production. See [Caching](usage.md#caching).
 
 ## Troubleshooting
 
@@ -138,7 +138,7 @@ In Umbraco 13, changing a dictionary value immediately reflected in the backoffi
 1. **Check the key format**: Must contain `_` or `.`
 2. **Check the syntax**: Labels use `#Area_Key`, descriptions use `{#Area_Key}`
 3. **Verify content language exists**: The user's UI language must exist as a content language
-4. **Restart the application**: Changes require a restart
+4. **Reload the backoffice**: Changes show once Umbraco's cache has expired (see [Caching](usage.md#caching))
 
 ### Key Shows Instead of Value
 
@@ -146,7 +146,7 @@ If you see `#Area_Key` or `{#Area_Key}` displayed instead of the translated valu
 
 1. Verify the dictionary item exists with exactly that key
 2. Check that the key follows the `Area_Key` format
-3. Ensure the dictionary item has a value for the user's UI language
+3. Ensure the dictionary item has a value for the user's UI language (an empty value counts as missing)
 4. Verify the content language exists (Settings → Languages)
 
 ### Missing for Some Languages
@@ -155,4 +155,4 @@ Lexicon creates localization entries per culture. If a translation is missing:
 
 1. Ensure the content language exists in Umbraco (Settings → Languages)
 2. Add the translation to the dictionary item for that language
-3. Restart the application
+3. Reload the backoffice (see [Caching](usage.md#caching))
