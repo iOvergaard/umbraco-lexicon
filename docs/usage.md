@@ -124,14 +124,19 @@ A user with English locale sees "Article Title", while a Danish user sees "Artik
 
 ## Caching
 
-Dictionary values are loaded when Umbraco starts. If you add or modify dictionary items, you need to restart the application for changes to take effect.
+Umbraco caches the package manifests that carry Lexicon's localizations, for a time that depends on the site's runtime mode (`Umbraco:CMS:Runtime:Mode`):
+
+- **BackofficeDevelopment** (the default) and **Development**: 10 seconds. After changing a dictionary item, wait that long, then reload the backoffice.
+- **Production**: 30 days. Restart the application after changing a dictionary item.
+
+An open backoffice keeps the values it loaded, so editors see a change only after reloading it.
 
 ## Limitations
 
 - Dictionary keys must contain `_` or `.` to be recognized
 - Keys must have exactly two levels (area and key)
 - Content languages must exist for each UI language you want to support
-- Changes require an application restart
+- Changes show after a backoffice reload, once Umbraco's cache has expired (see [Caching](#caching))
 - The syntax (`#Area_Key` / `{#Area_Key}`) differs from Umbraco 13's `#Key`
 
 See the [Migration Guide](migration.md) for more details on differences from Umbraco 13.

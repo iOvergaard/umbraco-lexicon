@@ -43,7 +43,7 @@ Dictionary keys now require an area prefix with `_` or `.` as separator:
 
 ### Dynamic Updates
 
-In Umbraco 13, dictionary changes were reflected immediately. With Lexicon, changes require a browser refresh because localizations are loaded at startup.
+In Umbraco 13, dictionary changes were reflected immediately. With Lexicon, a change shows after a backoffice reload, once Umbraco's manifest cache has expired: 10 seconds by default, or after a restart when the runtime mode is Production.
 
 For detailed migration steps, see the [migration guide](https://github.com/iOvergaard/umbraco-lexicon/blob/main/docs/migration.md).
 
