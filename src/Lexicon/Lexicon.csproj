@@ -27,6 +27,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Lexicon.UnitTest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="..\..\docs\README.md" Pack="true" PackagePath="README.md" />
     <None Include="..\..\docs\images\logo.png" Pack="true" PackagePath="logo.png" />
   </ItemGroup>

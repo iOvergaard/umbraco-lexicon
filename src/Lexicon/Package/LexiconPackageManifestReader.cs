@@ -1,3 +1,4 @@
+using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Manifest;
 using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Infrastructure.Manifest;
@@ -5,7 +6,8 @@ using Umbraco.Cms.Infrastructure.Manifest;
 namespace Lexicon.Package;
 
 internal class LexiconPackageManifestReader(
-    IDictionaryItemService dictionaryItemService) : IPackageManifestReader
+    IDictionaryItemService dictionaryItemService,
+    IRuntimeState runtimeState) : IPackageManifestReader
 {
     public async Task<IEnumerable<PackageManifest>> ReadPackageManifestsAsync()
     {
@@ -26,6 +28,12 @@ internal class LexiconPackageManifestReader(
 
     internal async Task<List<Dictionary<string, object>>> BuildLocalizationExtensionsAsync()
     {
+        // The installer and upgrader read the manifests too, before there is a database to query.
+        if (runtimeState.Level != RuntimeLevel.Run)
+        {
+            return [];
+        }
+
         var items = await dictionaryItemService.GetDescendantsAsync(null);
         return LocalizationBuilder.BuildLocalizationExtensions(items);
     }
