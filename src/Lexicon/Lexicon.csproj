@@ -9,6 +9,13 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- The package is built against the lowest Umbraco it supports; CI also tests newer ones with -p:UmbracoVersion. -->
+    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">17.0.0</UmbracoVersion>
+    <!-- Umbraco 19 targets .NET 11. -->
+    <TargetFramework Condition="$(UmbracoVersion.StartsWith('19'))">net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <Product>Umbraco.Community.Lexicon</Product>
     <PackageId>Umbraco.Community.Lexicon</PackageId>
     <Title>Lexicon</Title>
@@ -25,8 +32,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Core" Version="17.0.0" />
-    <PackageReference Include="Umbraco.Cms.Infrastructure" Version="17.0.0" />
+    <PackageReference Include="Umbraco.Cms.Core" Version="$(UmbracoVersion)" />
+    <PackageReference Include="Umbraco.Cms.Infrastructure" Version="$(UmbracoVersion)" />
   </ItemGroup>
 
   <ItemGroup>
